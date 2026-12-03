@@ -1,25 +1,30 @@
 # EmbedMedia
 
-Plugin for Dotclear 2
+[![Release](https://img.shields.io/github/v/release/franck-paul/EmbedMedia)](https://github.com/franck-paul/EmbedMedia/releases)
+[![Date](https://img.shields.io/github/release-date/franck-paul/EmbedMedia)](https://github.com/franck-paul/EmbedMedia/releases)
+[![Issues](https://img.shields.io/github/issues/franck-paul/EmbedMedia)](https://github.com/franck-paul/EmbedMedia/issues)
+[![License](https://img.shields.io/github/license/franck-paul/EmbedMedia)](https://github.com/franck-paul/EmbedMedia/blob/main/LICENSE)
 
-Embed external media in entry using the oEmbed API (see <https://oembed.com/>)
+## Présentation
 
-> oEmbed is a format for allowing an embedded representation of a URL on third party sites. The simple API allows a website to display embedded content (such as photos or videos) when a user posts a link to that resource, without having to parse the resource directly. (<https://oembed.com/>)
+Permet d’intégrer dans un billet des médias externes à partir de leur URL, en s’appuyant sur le protocole oEmbed.
 
-## Technical information
+> oEmbed est un format qui permet à un site tiers d’intégrer le contenu correspondant à une URL. Cette API simple permet d’afficher un contenu (photo, vidéo, etc.) lorsqu’un utilisateur publie un lien vers cette ressource, sans que le site ait à analyser lui-même la page correspondante. (<https://oembed.com/>)
 
-A predefined list of oEmbed API (Youtube, Vimeo, Flickr, …) is used if possible and, if not, will try to discover the oEmbed API entrypoint from the given media URL response.
+## Informations techniques
 
-Note: Intended to replace externalMedia Dotclear 2 plugin, which now requires a paid API key, and noembedMedia which have a limited list of oEmbed entrypoints. Both of them using 3rd party web services.
+Le plugin utilise si possible une liste prédéfinie d’API oEmbed (YouTube, Vimeo, Flickr, …). Sinon, il tente de découvrir le point d’entrée de l’API oEmbed à partir de la réponse obtenue pour l’URL du média.
 
-## Blog enabled as oEmbed provider
+Remarque : ce plugin remplace `externalMedia`, qui nécessite désormais une clé d’API payante, et `noembedMedia`, dont la liste de points d’entrée oEmbed est limitée. Ces deux anciens plugins reposaient sur des services tiers.
 
-The blog may be enabled as an oEmbed provider (see blog parameters). In this case, oEmbed API entrypoint will be inserted in head part of entry pages (posts and pages).
+## Activer le blog comme fournisseur oEmbed
 
-The given HTML source code for the entry provided (if blog is enabled as a oEmbed provider) is encapsulated in a div.oembed including a blockquote with entry content (excerpt + content) and a p.oembed_src with entry author and entry link on entry title.
+Le blog peut être activé comme fournisseur oEmbed (voir les paramètres du blog). Le point d’entrée de l’API oEmbed sera alors ajouté à l’en-tête des pages de billets et de pages.
 
-You may have to style [div].oembed and [p].oembed_src if necessary.
+Le code HTML fourni pour le billet (si le blog est activé comme fournisseur oEmbed) est placé dans un élément `div.oembed`. Celui-ci contient un `blockquote` avec le contenu du billet (extrait et corps) et un élément `p.oembed_src` avec l’auteur et un lien sur le titre du billet.
 
-## Further possible developments
+Vous devrez peut-être ajouter des styles à `[div].oembed` et `[p].oembed_src`.
 
-- Use <https://oembed.com/providers.json> as source of oEmbed entrypoint API
+## Améliorations possibles
+
+- Utiliser <https://oembed.com/providers.json> comme source des points d’entrée des API oEmbed.
