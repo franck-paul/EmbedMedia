@@ -38,7 +38,7 @@ class Embed
     protected int $error_code = 0;
 
     /**
-     * @var array<string, callable>
+     * @var array<string, callable(string): (object|false)>
      */
     protected array $parsers;
 
