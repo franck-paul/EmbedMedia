@@ -342,7 +342,7 @@ class Embed
 
         $return = new stdClass();
         foreach ($xml as $key => $value) {
-            $return->$key = (string) $value;
+            $return->{$key} = (string) $value;
         }
 
         libxml_use_internal_errors($errors);
