@@ -11,6 +11,7 @@
  * @copyright Franck Paul
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\EmbedMedia;
@@ -181,14 +182,16 @@ class Embed
 
         switch ($type) {
             case 'photo':
-                if (!property_exists($data, 'url')
+                if (
+                    !property_exists($data, 'url')
                     || !property_exists($data, 'width')
                     || !property_exists($data, 'height')
                 ) {
                     break;
                 }
 
-                if (!is_string($data->url)
+                if (
+                    !is_string($data->url)
                     || !is_numeric($data->width)
                     || !is_numeric($data->height)
                 ) {
@@ -409,7 +412,8 @@ class Embed
             CURLOPT_POST           => false,
             CURLOPT_ENCODING       => '',
             CURLOPT_MAXREDIRS      => 10,
-            CURLOPT_TIMEOUT        => 0,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT        => 10,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
         ]);

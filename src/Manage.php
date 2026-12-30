@@ -11,6 +11,7 @@
  * @copyright Franck Paul
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\EmbedMedia;
@@ -164,10 +165,10 @@ class Manage
                         (new Button('media-insert-cancel'))
                             ->class('reset')
                             ->value(__('Cancel')),
-                        ... My::hiddenFields(),
+                        ...My::hiddenFields(),
                     ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }

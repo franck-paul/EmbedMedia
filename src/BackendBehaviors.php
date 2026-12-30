@@ -11,6 +11,7 @@
  * @copyright Franck Paul
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\EmbedMedia;
@@ -41,7 +42,7 @@ class BackendBehaviors
                     'right'  => 'media-right',
                 ],
             ]) .
-            My::jsLoad('post.js'),
+                My::jsLoad('post.js'),
 
             'dcCKEditor' => App::backend()->page()->jsJson('ck_editor_embedmedia', [
                 'title'             => __('Embed external media'),
@@ -89,22 +90,21 @@ class BackendBehaviors
     public static function adminBlogPreferencesForm(): string
     {
         $settings = My::settings();
-        echo
-        (new Fieldset('embed_media'))
-        ->legend((new Legend(__('Embedding of external media with editors'))))
-        ->fields([
-            (new Para())->items([
-                (new Checkbox('embedmedia_active', $settings->getBool('active', false)))
-                    ->value(1)
-                    ->label((new Label(__('Enable external media embedding with editors on this blog'), Label::INSIDE_TEXT_AFTER))),
-            ]),
-            (new Para())->items([
-                (new Checkbox('embedmedia_provider', $settings->getBool('provider', false)))
-                    ->value(1)
-                    ->label((new Label(__('Enable this blog as an external media provider'), Label::INSIDE_TEXT_AFTER))),
-            ]),
-        ])
-        ->render();
+        echo (new Fieldset('embed_media'))
+            ->legend((new Legend(__('Embedding of external media with editors'))))
+            ->fields([
+                (new Para())->items([
+                    (new Checkbox('embedmedia_active', $settings->getBool('active', false)))
+                        ->value(1)
+                        ->label((new Label(__('Enable external media embedding with editors on this blog'), Label::INSIDE_TEXT_AFTER))),
+                ]),
+                (new Para())->items([
+                    (new Checkbox('embedmedia_provider', $settings->getBool('provider', false)))
+                        ->value(1)
+                        ->label((new Label(__('Enable this blog as an external media provider'), Label::INSIDE_TEXT_AFTER))),
+                ]),
+            ])
+            ->render();
 
         return '';
     }
